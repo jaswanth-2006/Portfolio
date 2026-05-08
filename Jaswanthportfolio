@@ -32,7 +32,7 @@
 
         @keyframes float {
             0% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(2deg); }
+            50% { transform: translateY(-15px) rotate(1deg); }
             100% { transform: translateY(0px) rotate(0deg); }
         }
 
@@ -48,12 +48,12 @@
         }
 
         .float-animation {
-            animation: float 6s ease-in-out infinite;
+            animation: float 5s ease-in-out infinite;
         }
 
-        .stagger-1 { transition-delay: 100ms; }
-        .stagger-2 { transition-delay: 200ms; }
-        .stagger-3 { transition-delay: 300ms; }
+        .stagger-1 { transition-delay: 150ms; }
+        .stagger-2 { transition-delay: 300ms; }
+        .stagger-3 { transition-delay: 450ms; }
 
         /* Skill Tag Hover */
         .skill-tag {
@@ -61,8 +61,7 @@
         }
         .skill-tag:hover {
             transform: scale(1.05) translateY(-2px);
-            background-color: #ebf4ff;
-            color: #2563eb;
+            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.1);
         }
 
         /* Profile Image Ring */
@@ -72,122 +71,155 @@
         .profile-ring::after {
             content: '';
             position: absolute;
-            top: -10px;
-            left: -10px;
-            right: -10px;
-            bottom: -10px;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
             border: 2px dashed #3b82f6;
             border-radius: 50%;
-            animation: spin 20s linear infinite;
-            opacity: 0.3;
+            animation: spin 25s linear infinite;
+            opacity: 0.2;
         }
         @keyframes spin {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 overflow-x-hidden">
 
     <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 glass-card border-b border-slate-200">
-        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-            <a href="#" class="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">JV.</a>
-            <div class="hidden md:flex space-x-8 font-medium">
+    <nav class="fixed top-0 w-full z-50 glass-card border-b border-slate-200/50">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="text-2xl font-black gradient-text">JV.</a>
+            <div class="hidden md:flex space-x-10 font-semibold text-sm uppercase tracking-widest text-slate-600">
                 <a href="#about" class="hover:text-blue-600 transition duration-300">About</a>
                 <a href="#skills" class="hover:text-blue-600 transition duration-300">Skills</a>
                 <a href="#experience" class="hover:text-blue-600 transition duration-300">Experience</a>
                 <a href="#education" class="hover:text-blue-600 transition duration-300">Education</a>
                 <a href="#contact" class="hover:text-blue-600 transition duration-300">Contact</a>
             </div>
-            <button class="md:hidden text-slate-600" onclick="toggleMenu()">
-                <i class="fa-solid fa-bars text-xl" id="menuIcon"></i>
+            <button class="md:hidden text-slate-600 p-2" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars-staggered text-2xl" id="menuIcon"></i>
             </button>
         </div>
-        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 py-4 px-6 space-y-4">
-            <a href="#about" class="block font-medium" onclick="toggleMenu()">About</a>
-            <a href="#skills" class="block font-medium" onclick="toggleMenu()">Skills</a>
-            <a href="#experience" class="block font-medium" onclick="toggleMenu()">Experience</a>
-            <a href="#education" class="block font-medium" onclick="toggleMenu()">Education</a>
-            <a href="#contact" class="block font-medium" onclick="toggleMenu()">Contact</a>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur-xl border-b border-slate-200 py-6 px-8 space-y-6 shadow-xl">
+            <a href="#about" class="block font-bold text-lg" onclick="toggleMenu()">About</a>
+            <a href="#skills" class="block font-bold text-lg" onclick="toggleMenu()">Skills</a>
+            <a href="#experience" class="block font-bold text-lg" onclick="toggleMenu()">Experience</a>
+            <a href="#education" class="block font-bold text-lg" onclick="toggleMenu()">Education</a>
+            <a href="#contact" class="block font-bold text-lg" onclick="toggleMenu()">Contact</a>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="pt-32 pb-20 px-4 min-h-[90vh] flex items-center">
-        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+    <section class="pt-32 pb-24 px-6 min-h-screen flex items-center">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
             <div class="text-left animate-reveal reveal-visible">
-                <div class="inline-block px-4 py-2 bg-blue-50 text-blue-600 rounded-full text-sm font-semibold mb-6">
-                    🚀 Ready to Build
+                <div class="inline-flex items-center space-x-2 px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-xs font-bold mb-8 border border-blue-100 uppercase tracking-widest">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-600"></span>
+                    </span>
+                    <span>Open to Collaborations</span>
                 </div>
-                <h1 class="text-5xl md:text-7xl font-extrabold mb-6 text-slate-900 leading-tight">
-                    Jaswanth <span class="text-blue-600">Vangala</span>
+                <h1 class="text-6xl md:text-8xl font-black mb-8 text-slate-900 leading-[1.1] tracking-tighter">
+                    Jaswanth <br/><span class="gradient-text">Vangala</span>
                 </h1>
-                <h2 class="text-2xl md:text-3xl font-medium text-slate-600 mb-8">
-                    Building Secure & Scalable Applications at <span class="text-indigo-600 font-semibold underline decoration-blue-200">NIAT</span>
+                <h2 class="text-2xl md:text-3xl font-medium text-slate-600 mb-10 leading-relaxed">
+                    Building Secure & Scalable Applications at <span class="text-blue-600 font-bold border-b-4 border-blue-100">NIAT</span>
                 </h2>
-                <p class="text-xl text-slate-500 mb-10 max-w-lg">
-                    Software development enthusiast focused on coding, web technologies, and solving complex problems with logic and creativity.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="#contact" class="bg-blue-600 text-white px-10 py-4 rounded-2xl font-bold hover:bg-blue-700 transition transform hover:-translate-y-1 shadow-xl shadow-blue-200">Work With Me</a>
-                    <a href="https://www.linkedin.com/in/jaswanth-vangala" target="_blank" class="bg-white text-slate-700 border border-slate-200 px-10 py-4 rounded-2xl font-bold hover:bg-slate-50 transition transform hover:-translate-y-1">View LinkedIn</a>
+                <div class="flex flex-wrap gap-5">
+                    <a href="#contact" class="bg-blue-600 text-white px-10 py-5 rounded-2xl font-bold hover:bg-blue-700 transition transform hover:-translate-y-1 shadow-2xl shadow-blue-300/50 flex items-center space-x-3">
+                        <span>Let's Connect</span>
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/jaswanth-vangala" target="_blank" class="bg-white text-slate-700 border border-slate-200 px-10 py-5 rounded-2xl font-bold hover:bg-slate-50 transition transform hover:-translate-y-1 flex items-center space-x-3">
+                        <i class="fa-brands fa-linkedin"></i>
+                        <span>LinkedIn</span>
+                    </a>
                 </div>
             </div>
             
             <!-- Profile Image Space -->
-            <div class="flex justify-center md:justify-end animate-reveal reveal-visible stagger-1">
-                <div class="relative group">
+            <div class="flex justify-center lg:justify-end animate-reveal reveal-visible stagger-1">
+                <div class="relative">
                     <div class="profile-ring float-animation">
-                        <!-- Placeholder Image Box -->
-                        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center p-2 shadow-2xl relative z-10 overflow-hidden border-8 border-white">
-                            <!-- Placeholder icon: Replace the 'i' tag with an 'img' tag when ready -->
-                            <i class="fa-solid fa-user text-white text-8xl opacity-80"></i>
-                            <!-- Example usage for real image: 
-                            <img src="your-photo.jpg" alt="Jaswanth Vangala" class="w-full h-full object-cover rounded-full"> 
-                            -->
+                        <div class="w-72 h-72 md:w-96 md:h-96 rounded-[3rem] bg-white p-3 shadow-2xl relative z-10 rotate-3 hover:rotate-0 transition duration-500 overflow-hidden group border border-slate-100">
+                            <!-- Placeholder Image -->
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800" 
+                                 alt="Jaswanth Vangala" 
+                                 class="w-full h-full object-cover rounded-[2.5rem] grayscale group-hover:grayscale-0 transition duration-700">
+                            
+                            <!-- Overlay Label -->
+                            <div class="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur px-4 py-3 rounded-2xl shadow-lg transform translate-y-20 group-hover:translate-y-0 transition duration-500 border border-white/50">
+                                <p class="text-xs font-bold text-blue-600 uppercase tracking-widest">Currently at</p>
+                                <p class="text-slate-900 font-bold">NIAT Student Council</p>
+                            </div>
                         </div>
                     </div>
-                    <!-- Decorative accents -->
-                    <div class="absolute -bottom-6 -left-6 w-20 h-20 bg-yellow-400 rounded-full blur-3xl opacity-20"></div>
-                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-400 rounded-full blur-3xl opacity-20"></div>
+                    <!-- Abstract Decor -->
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-blue-200 rounded-full blur-[80px] opacity-40 -z-10 animate-pulse"></div>
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-indigo-200 rounded-full blur-[80px] opacity-40 -z-10"></div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-24 bg-white">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="grid md:grid-cols-2 gap-16 items-center">
+    <section id="about" class="py-32 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-20 items-center">
                 <div class="relative animate-reveal">
-                    <div class="bg-blue-600 rounded-3xl overflow-hidden shadow-2xl transform rotate-3 hover:rotate-0 transition duration-500">
-                        <div class="p-12 text-white">
-                            <i class="fa-solid fa-quote-left text-4xl opacity-50 mb-6"></i>
-                            <p class="text-xl italic font-light leading-relaxed">
-                                I'm eager to gain hands-on experience, collaborate with professionals, and apply my skills to real-world projects in the tech industry.
-                            </p>
-                            <div class="mt-8 pt-8 border-t border-white/20">
-                                <p class="font-bold">Jaswanth Vangala</p>
-                                <p class="text-blue-100 text-sm">2nd Year Student @ NIAT</p>
+                    <div class="bg-slate-900 rounded-[2.5rem] p-12 text-white shadow-2xl relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-8 text-6xl text-white/5 group-hover:text-blue-500/20 transition duration-700">
+                            <i class="fa-solid fa-terminal"></i>
+                        </div>
+                        <i class="fa-solid fa-quote-left text-5xl text-blue-500 mb-8 block"></i>
+                        <p class="text-2xl font-light leading-relaxed mb-10 text-slate-300">
+                            "I'm eager to gain <span class="text-white font-medium italic underline decoration-blue-500 underline-offset-4">hands-on experience</span>, collaborate with professionals, and apply my skills to real-world projects in the tech industry."
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-1 bg-blue-500 rounded-full"></div>
+                            <div>
+                                <p class="font-black text-xl tracking-tight">Jaswanth Vangala</p>
+                                <p class="text-slate-500 text-sm font-bold uppercase tracking-widest">Software Enthusiast</p>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="space-y-8 animate-reveal stagger-1">
-                    <div class="inline-block px-3 py-1 bg-blue-100 text-blue-600 rounded-lg text-sm font-bold uppercase tracking-wider">About Me</div>
-                    <h2 class="text-4xl font-bold">Driven Student & <br/><span class="text-blue-600">Aspiring Developer</span></h2>
-                    <p class="text-slate-600 text-lg leading-relaxed">
-                        Currently focused on mastering Python, Web Development, and Large Language Models. I believe in continuous learning and meaningful contribution to the software field.
-                    </p>
-                    <div class="grid grid-cols-2 gap-6">
-                        <div class="flex items-center space-x-3 text-slate-700">
-                            <i class="fa-solid fa-location-dot text-blue-600"></i>
-                            <span>Hyderabad, India</span>
+                <div class="space-y-10 animate-reveal stagger-1">
+                    <div class="space-y-4">
+                        <h2 class="text-5xl font-black text-slate-900 tracking-tight">Driven by <span class="text-blue-600">Logic</span> & Creativity</h2>
+                        <p class="text-xl text-slate-600 leading-relaxed">
+                            A second-year student at NIAT Hyderabad, deeply passionate about software engineering and problem-solving. Currently mastering the intersection of Data Science and Web Tech.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600 shrink-0">
+                                <i class="fa-solid fa-location-dot text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Location</h4>
+                                <p class="text-slate-500">Hyderabad, India</p>
+                            </div>
                         </div>
-                        <div class="flex items-center space-x-3 text-slate-700">
-                            <i class="fa-solid fa-graduation-cap text-blue-600"></i>
-                            <span>B.Tech CSE (DS & ML)</span>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600 shrink-0">
+                                <i class="fa-solid fa-graduation-cap text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Education</h4>
+                                <p class="text-slate-500">B.Tech CS (DS & ML)</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -196,52 +228,52 @@
     </section>
 
     <!-- Skills Section -->
-    <section id="skills" class="py-24 bg-slate-50">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="text-center mb-20 animate-reveal">
-                <h2 class="text-4xl font-bold mb-4">Core Competencies</h2>
-                <div class="h-1.5 w-24 bg-blue-600 mx-auto rounded-full"></div>
+    <section id="skills" class="py-32 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-24 animate-reveal">
+                <h2 class="text-5xl font-black mb-6 tracking-tight">Technical <span class="text-blue-600">Arsenal</span></h2>
+                <div class="h-2 w-32 bg-gradient-to-r from-blue-600 to-indigo-600 mx-auto rounded-full"></div>
             </div>
             
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Languages -->
-                <div class="bg-white p-10 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 animate-reveal">
-                    <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 mb-8">
-                        <i class="fa-solid fa-code text-2xl"></i>
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Card 1 -->
+                <div class="bg-white p-12 rounded-[3rem] border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-500 animate-reveal group">
+                    <div class="w-16 h-16 bg-blue-600 rounded-3xl flex items-center justify-center text-white mb-10 shadow-xl shadow-blue-200 group-hover:scale-110 transition duration-500">
+                        <i class="fa-solid fa-code text-3xl"></i>
                     </div>
-                    <h3 class="text-2xl font-bold mb-6">Languages</h3>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="skill-tag px-4 py-2 bg-slate-50 rounded-xl text-sm font-medium">Python</span>
-                        <span class="skill-tag px-4 py-2 bg-slate-50 rounded-xl text-sm font-medium">JavaScript</span>
-                        <span class="skill-tag px-4 py-2 bg-slate-50 rounded-xl text-sm font-medium">SQL</span>
-                    </div>
-                </div>
-
-                <!-- Web Development -->
-                <div class="bg-white p-10 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 animate-reveal stagger-1">
-                    <div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center text-green-600 mb-8">
-                        <i class="fa-solid fa-layer-group text-2xl"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-6">Development</h3>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="skill-tag px-4 py-2 bg-slate-50 rounded-xl text-sm font-medium">HTML5</span>
-                        <span class="skill-tag px-4 py-2 bg-slate-50 rounded-xl text-sm font-medium">CSS3</span>
-                        <span class="skill-tag px-4 py-2 bg-slate-50 rounded-xl text-sm font-medium">Tailwind CSS</span>
-                        <span class="skill-tag px-4 py-2 bg-slate-50 rounded-xl text-sm font-medium">Git</span>
+                    <h3 class="text-2xl font-black mb-8 tracking-tight">Development</h3>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="skill-tag px-5 py-2.5 bg-slate-100 rounded-2xl text-sm font-bold text-slate-700">Python</span>
+                        <span class="skill-tag px-5 py-2.5 bg-slate-100 rounded-2xl text-sm font-bold text-slate-700">HTML5 / CSS3</span>
+                        <span class="skill-tag px-5 py-2.5 bg-slate-100 rounded-2xl text-sm font-bold text-slate-700">Tailwind</span>
+                        <span class="skill-tag px-5 py-2.5 bg-slate-100 rounded-2xl text-sm font-bold text-slate-700">Git</span>
                     </div>
                 </div>
 
-                <!-- Specialized Skills -->
-                <div class="bg-white p-10 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 animate-reveal stagger-2">
-                    <div class="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center text-purple-600 mb-8">
-                        <i class="fa-solid fa-brain text-2xl"></i>
+                <!-- Card 2 -->
+                <div class="bg-white p-12 rounded-[3rem] border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-500 animate-reveal stagger-1 group">
+                    <div class="w-16 h-16 bg-indigo-600 rounded-3xl flex items-center justify-center text-white mb-10 shadow-xl shadow-indigo-200 group-hover:scale-110 transition duration-500">
+                        <i class="fa-solid fa-microchip text-3xl"></i>
                     </div>
-                    <h3 class="text-2xl font-bold mb-6">Expertise</h3>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="skill-tag px-4 py-2 bg-slate-50 rounded-xl text-sm font-medium">LLM</span>
-                        <span class="skill-tag px-4 py-2 bg-slate-50 rounded-xl text-sm font-medium">Outreach</span>
-                        <span class="skill-tag px-4 py-2 bg-slate-50 rounded-xl text-sm font-medium">Problem Solving</span>
-                        <span class="skill-tag px-4 py-2 bg-slate-50 rounded-xl text-sm font-medium">Event Planning</span>
+                    <h3 class="text-2xl font-black mb-8 tracking-tight">Specialized</h3>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="skill-tag px-5 py-2.5 bg-slate-100 rounded-2xl text-sm font-bold text-slate-700">LLM Architecture</span>
+                        <span class="skill-tag px-5 py-2.5 bg-slate-100 rounded-2xl text-sm font-bold text-slate-700">Data Science</span>
+                        <span class="skill-tag px-5 py-2.5 bg-slate-100 rounded-2xl text-sm font-bold text-slate-700">Scalable Apps</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-12 rounded-[3rem] border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-500 animate-reveal stagger-2 group">
+                    <div class="w-16 h-16 bg-slate-900 rounded-3xl flex items-center justify-center text-white mb-10 shadow-xl shadow-slate-200 group-hover:scale-110 transition duration-500">
+                        <i class="fa-solid fa-users-viewfinder text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-8 tracking-tight">Soft Skills</h3>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="skill-tag px-5 py-2.5 bg-slate-100 rounded-2xl text-sm font-bold text-slate-700">Outreach</span>
+                        <span class="skill-tag px-5 py-2.5 bg-slate-100 rounded-2xl text-sm font-bold text-slate-700">Event Lead</span>
+                        <span class="skill-tag px-5 py-2.5 bg-slate-100 rounded-2xl text-sm font-bold text-slate-700">Teaching</span>
+                        <span class="skill-tag px-5 py-2.5 bg-slate-100 rounded-2xl text-sm font-bold text-slate-700">Problem Solving</span>
                     </div>
                 </div>
             </div>
@@ -249,36 +281,40 @@
     </section>
 
     <!-- Experience Section -->
-    <section id="experience" class="py-24 bg-white">
-        <div class="max-w-4xl mx-auto px-4">
-            <div class="text-center mb-20 animate-reveal">
-                <h2 class="text-4xl font-bold mb-4">Experience</h2>
+    <section id="experience" class="py-32 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-24 animate-reveal">
+                <h2 class="text-5xl font-black mb-4 tracking-tight text-slate-900">Experience</h2>
             </div>
             
             <div class="space-y-16">
-                <!-- TAI -->
-                <div class="relative pl-12 border-l-2 border-slate-200 group animate-reveal">
-                    <div class="absolute -left-[11px] top-0 w-5 h-5 bg-blue-600 rounded-full border-4 border-white group-hover:scale-150 transition"></div>
-                    <div class="mb-4 flex flex-col md:flex-row md:items-center md:justify-between">
-                        <h3 class="text-2xl font-bold text-slate-800">Outreach Coordinator</h3>
-                        <span class="text-blue-600 font-bold bg-blue-50 px-4 py-1 rounded-full text-sm mt-2 md:mt-0">Mar 2026 - Present</span>
+                <!-- Item 1 -->
+                <div class="relative pl-16 border-l-4 border-blue-600/10 group animate-reveal">
+                    <div class="absolute -left-[14px] top-0 w-6 h-6 bg-white border-4 border-blue-600 rounded-full group-hover:scale-150 transition duration-300"></div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                        <h3 class="text-3xl font-black text-slate-900">Outreach Coordinator</h3>
+                        <span class="text-blue-600 font-black bg-blue-50 px-6 py-2 rounded-2xl text-xs uppercase tracking-widest mt-4 md:mt-0">Mar 2026 - Present</span>
                     </div>
-                    <p class="text-indigo-600 font-bold text-lg mb-4">Teach AI for India (TAI)</p>
-                    <p class="text-slate-600 leading-relaxed text-lg">
-                        Leading outreach initiatives to spread AI education and literacy across communities, building connections between technology and social impact.
+                    <p class="text-indigo-600 font-bold text-xl mb-6 flex items-center">
+                        <i class="fa-solid fa-shield-halved mr-3"></i> Teach AI for India (TAI)
+                    </p>
+                    <p class="text-slate-500 text-lg leading-relaxed max-w-3xl">
+                        Leading strategic outreach initiatives to bridge the digital divide by spreading AI literacy across diverse communities.
                     </p>
                 </div>
 
-                <!-- NSGC -->
-                <div class="relative pl-12 border-l-2 border-slate-200 group animate-reveal stagger-1">
-                    <div class="absolute -left-[11px] top-0 w-5 h-5 bg-slate-300 rounded-full border-4 border-white group-hover:bg-blue-400 group-hover:scale-150 transition"></div>
-                    <div class="mb-4 flex flex-col md:flex-row md:items-center md:justify-between">
-                        <h3 class="text-2xl font-bold text-slate-800">Events & Webinar Lead</h3>
-                        <span class="text-slate-500 font-bold bg-slate-50 px-4 py-1 rounded-full text-sm mt-2 md:mt-0">Feb 2025 - Apr 2026</span>
+                <!-- Item 2 -->
+                <div class="relative pl-16 border-l-4 border-blue-600/10 group animate-reveal stagger-1">
+                    <div class="absolute -left-[14px] top-0 w-6 h-6 bg-white border-4 border-slate-300 rounded-full group-hover:border-blue-600 group-hover:scale-150 transition duration-300"></div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                        <h3 class="text-3xl font-black text-slate-900">Events & Webinar Lead</h3>
+                        <span class="text-slate-400 font-black bg-slate-50 px-6 py-2 rounded-2xl text-xs uppercase tracking-widest mt-4 md:mt-0">Feb 2025 - Apr 2026</span>
                     </div>
-                    <p class="text-indigo-600 font-bold text-lg mb-4">NIAT Student General Council (NSGC)</p>
-                    <p class="text-slate-600 leading-relaxed text-lg">
-                        Spearheaded end-to-end planning of college events and webinars. Ideated concepts, coordinated promotion, and fostered a community of learning and collaboration among students.
+                    <p class="text-indigo-600 font-bold text-xl mb-6 flex items-center">
+                        <i class="fa-solid fa-users mr-3"></i> NIAT Student Council (NSGC)
+                    </p>
+                    <p class="text-slate-500 text-lg leading-relaxed max-w-3xl">
+                        Orchestrated high-impact workshops and webinars. Managed cross-functional teams to ideate, promote, and execute events that fostered student growth and collaboration.
                     </p>
                 </div>
             </div>
@@ -286,66 +322,64 @@
     </section>
 
     <!-- Education Section -->
-    <section id="education" class="py-24 bg-slate-900 text-white">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="text-center mb-20 animate-reveal">
-                <h2 class="text-4xl font-bold mb-4">Education</h2>
+    <section id="education" class="py-32 bg-slate-900 text-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-24 animate-reveal">
+                <h2 class="text-5xl font-black mb-6 tracking-tight">Academic <span class="text-blue-500">Path</span></h2>
             </div>
             
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="bg-slate-800 p-10 rounded-3xl border border-slate-700 hover:border-blue-500 transition group animate-reveal">
-                    <div class="flex justify-between items-start mb-6">
-                        <div class="w-12 h-12 bg-blue-900/50 rounded-2xl flex items-center justify-center text-blue-400">
-                            <i class="fa-solid fa-university text-xl"></i>
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="bg-slate-800/50 p-12 rounded-[3.5rem] border border-white/10 hover:border-blue-500 transition-all duration-500 group animate-reveal">
+                    <div class="flex justify-between items-start mb-10">
+                        <div class="w-16 h-16 bg-blue-500/20 rounded-3xl flex items-center justify-center text-blue-400 group-hover:scale-110 transition duration-500">
+                            <i class="fa-solid fa-code-branch text-2xl"></i>
                         </div>
-                        <span class="text-blue-400 font-bold text-sm">2024 - 2028</span>
+                        <span class="text-blue-400 font-black text-sm uppercase tracking-widest">2024 - 2028</span>
                     </div>
-                    <h3 class="text-2xl font-bold mb-2 group-hover:text-blue-400 transition">B.Tech Computer Science</h3>
-                    <p class="text-slate-400 mb-6 font-medium">NxtWave Institute of Advanced Technologies (NIAT)</p>
-                    <p class="text-slate-500 leading-relaxed">Specialization in Data Science and Machine Learning. Building foundational engineering skills.</p>
+                    <h3 class="text-3xl font-black mb-3 group-hover:text-blue-400 transition">B.Tech Computer Science</h3>
+                    <p class="text-slate-400 mb-8 font-bold text-lg tracking-tight">NxtWave Institute (NIAT)</p>
+                    <p class="text-slate-500 text-lg leading-relaxed">Dual focus on Core Engineering and advanced Data Science / Machine Learning specializations.</p>
                 </div>
 
-                <div class="bg-slate-800 p-10 rounded-3xl border border-slate-700 hover:border-blue-500 transition group animate-reveal stagger-1">
-                    <div class="flex justify-between items-start mb-6">
-                        <div class="w-12 h-12 bg-blue-900/50 rounded-2xl flex items-center justify-center text-blue-400">
-                            <i class="fa-solid fa-graduation-cap text-xl"></i>
+                <div class="bg-slate-800/50 p-12 rounded-[3.5rem] border border-white/10 hover:border-blue-500 transition-all duration-500 group animate-reveal stagger-1">
+                    <div class="flex justify-between items-start mb-10">
+                        <div class="w-16 h-16 bg-blue-500/20 rounded-3xl flex items-center justify-center text-blue-400 group-hover:scale-110 transition duration-500">
+                            <i class="fa-solid fa-building-columns text-2xl"></i>
                         </div>
-                        <span class="text-blue-400 font-bold text-sm">2024 - 2028</span>
+                        <span class="text-blue-400 font-black text-sm uppercase tracking-widest">2024 - 2028</span>
                     </div>
-                    <h3 class="text-2xl font-bold mb-2 group-hover:text-blue-400 transition">B.Tech Computer Science</h3>
-                    <p class="text-slate-400 mb-6 font-medium">Chaitanya Deemed to be University</p>
-                    <p class="text-slate-500 leading-relaxed">Parallel engineering program focusing on core computer science disciplines and systems.</p>
+                    <h3 class="text-3xl font-black mb-3 group-hover:text-blue-400 transition">B.Tech Computer Science</h3>
+                    <p class="text-slate-400 mb-8 font-bold text-lg tracking-tight">Chaitanya Deemed University</p>
+                    <p class="text-slate-500 text-lg leading-relaxed">Comprehensive program covering software architecture, algorithms, and system design.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-24 bg-white overflow-hidden">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="bg-blue-600 rounded-[3rem] p-12 md:p-20 text-white relative animate-reveal">
-                <!-- Background decor -->
-                <div class="absolute -top-10 -right-10 w-64 h-64 bg-blue-500 rounded-full opacity-50 blur-3xl"></div>
-                <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-indigo-700 rounded-full opacity-50 blur-3xl"></div>
+    <section id="contact" class="py-32 bg-white overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="bg-blue-600 rounded-[4rem] p-12 md:p-24 text-white relative animate-reveal overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-96 h-96 bg-blue-400 rounded-full opacity-30 blur-[100px]"></div>
                 
-                <div class="relative z-10 text-center max-w-2xl mx-auto">
-                    <h2 class="text-4xl md:text-5xl font-bold mb-8">Ready to start a project?</h2>
-                    <p class="text-xl text-blue-100 mb-12">I'm currently open for collaborations and internships in software development.</p>
+                <div class="relative z-10 text-center max-w-3xl mx-auto">
+                    <h2 class="text-5xl md:text-7xl font-black mb-10 tracking-tighter">Let's create the <span class="text-blue-200">future</span>.</h2>
+                    <p class="text-2xl text-blue-100 mb-16 leading-relaxed font-light">I'm currently looking for internships and collaborative research projects in software engineering.</p>
                     
-                    <div class="flex flex-col sm:flex-row justify-center gap-6 mb-12">
-                        <a href="mailto:v.saijaswanthkumarreddy@gmail.com" class="flex items-center justify-center space-x-3 bg-white text-blue-600 px-8 py-4 rounded-2xl font-bold hover:bg-blue-50 transition active:scale-95 shadow-xl">
-                            <i class="fa-solid fa-envelope"></i>
-                            <span>Email Me</span>
+                    <div class="flex flex-col md:flex-row justify-center gap-6 mb-16">
+                        <a href="mailto:v.saijaswanthkumarreddy@gmail.com" class="flex items-center justify-center space-x-4 bg-white text-blue-600 px-12 py-5 rounded-[2rem] font-black hover:scale-105 transition-all shadow-2xl active:scale-95">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Send an Email</span>
                         </a>
-                        <button onclick="copyEmail()" id="copyBtn" class="flex items-center justify-center space-x-3 bg-blue-700 text-white px-8 py-4 rounded-2xl font-bold hover:bg-blue-800 transition border border-blue-500/30">
+                        <button onclick="copyEmail()" id="copyBtn" class="flex items-center justify-center space-x-4 bg-blue-800 text-white px-12 py-5 rounded-[2rem] font-black hover:bg-blue-900 transition-all active:scale-95 border border-blue-500/30">
                             <i class="fa-solid fa-copy"></i>
                             <span>Copy Address</span>
                         </button>
                     </div>
                     
-                    <div class="flex justify-center space-x-8 pt-8 border-t border-white/20">
-                        <a href="https://www.linkedin.com/in/jaswanth-vangala" target="_blank" class="text-3xl hover:scale-125 transition duration-300"><i class="fa-brands fa-linkedin"></i></a>
-                        <a href="#" class="text-3xl hover:scale-125 transition duration-300"><i class="fa-brands fa-github"></i></a>
+                    <div class="flex justify-center space-x-12 pt-12 border-t border-white/20">
+                        <a href="https://www.linkedin.com/in/jaswanth-vangala" target="_blank" class="text-4xl hover:text-blue-200 hover:-translate-y-2 transition duration-300"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#" class="text-4xl hover:text-blue-200 hover:-translate-y-2 transition duration-300"><i class="fa-brands fa-github"></i></a>
                     </div>
                 </div>
             </div>
@@ -353,23 +387,30 @@
     </section>
 
     <!-- Footer -->
-    <footer class="py-12 bg-slate-50 border-t border-slate-200">
-        <div class="max-w-6xl mx-auto px-4 text-center">
-            <p class="text-slate-500 font-medium">
-                &copy; <script>document.write(new Date().getFullYear())</script> Jaswanth Vangala. Designed for the future.
+    <footer class="py-16 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="text-slate-400 font-bold uppercase tracking-widest text-xs">
+                &copy; <script>document.write(new Date().getFullYear())</script> Jaswanth Vangala &bull; Built with Precision
             </p>
         </div>
     </footer>
 
     <script>
         // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('reveal-visible');
+                    // Stop observing once shown
+                    observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.1 });
+        }, observerOptions);
 
         document.querySelectorAll('.animate-reveal').forEach((el) => observer.observe(el));
 
@@ -378,9 +419,9 @@
             const icon = document.getElementById('menuIcon');
             menu.classList.toggle('hidden');
             if (menu.classList.contains('hidden')) {
-                icon.classList.replace('fa-xmark', 'fa-bars');
+                icon.classList.replace('fa-xmark', 'fa-bars-staggered');
             } else {
-                icon.classList.replace('fa-bars', 'fa-xmark');
+                icon.classList.replace('fa-bars-staggered', 'fa-xmark');
             }
         }
 
@@ -394,14 +435,14 @@
             document.execCommand('copy');
             document.body.removeChild(textArea);
             
-            const originalText = btn.innerHTML;
+            const originalHTML = btn.innerHTML;
             btn.innerHTML = '<i class="fa-solid fa-check"></i><span>Copied!</span>';
-            btn.classList.replace('bg-blue-700', 'bg-green-500');
+            btn.classList.replace('bg-blue-800', 'bg-green-500');
             
             setTimeout(() => {
-                btn.innerHTML = originalText;
-                btn.classList.replace('bg-green-500', 'bg-blue-700');
-            }, 2500);
+                btn.innerHTML = originalHTML;
+                btn.classList.replace('bg-green-500', 'bg-blue-800');
+            }, 3000);
         }
     </script>
 </body>
